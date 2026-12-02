@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+/* ───────── Design tokens ───────── */
+@theme {
+  /* COOLEX brand: cyan #47C7F3 and navy #153969 (from the company profile) */
+  --color-ink: #0a1b38;
+  --color-navy: #153969;
+  --color-navy-2: #1f4a82;
+  --color-electric: #1677b8; /* accessible brand blue for links/icons on white */
+  --color-electric-600: #115f95;
+  --color-cyan: #47c7f3;
+  --color-cyan-300: #8adbf8;
+  --color-frost: #f6f8fb;
+  --color-mist: #eaeff5;
+  --color-line: #d9e1eb;
+  --color-slate: #55667e;
+  --color-steel: #8a9ab0;
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-page-in: page-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  --animate-rise: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(26px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes airflow {
+    to { stroke-dashoffset: -320; }
+  }
+  --animate-kenburns: kenburns 24s ease-out both;
+  --animate-marquee: marquee 38s linear infinite;
+
+  @keyframes kenburns {
+    from { transform: scale(1.14); }
+    to { transform: scale(1.02); }
+  }
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(2%, -3%, 0); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+}
+
+/* ───────── Base ───────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 96px;
+  }
+  body {
+    @apply bg-white text-ink antialiased;
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-cyan); color: var(--color-ink); }
+  :focus-visible {
+    outline: 2px solid var(--color-electric);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img { max-width: 100%; }
+}
+
+/* ───────── Type ─────────
+ * One family (Archivo variable), two voices: expanded for display, normal width for text.
+ */
+@utility display {
+  font-stretch: 122%;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+@utility heading {
+  font-stretch: 112%;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+@utility wide { font-stretch: 118%; }
+@utility tabular { font-variant-numeric: tabular-nums; }
+
+@utility wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+
+@utility glass {
+  background: rgb(255 255 255 / 0.08);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+@utility grain {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Thin isobar lines — used as a quiet technical texture on dark sections */
+@utility isobars {
+  background-image:
+    repeating-radial-gradient(circle at 80% 20%, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 46px);
+}
+
+@utility skeleton {
+  background: linear-gradient(90deg, var(--color-mist) 0%, #f4f7fa 50%, var(--color-mist) 100%);
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* ───────── Range slider (AC calculator) ───────── */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-cyan) var(--fill, 50%), var(--color-mist) var(--fill, 50%));
+  cursor: pointer;
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--color-navy);
+  border: 5px solid #fff;
+  box-shadow: 0 2px 10px rgb(10 27 56 / 0.35);
+  transition: transform 0.2s;
+}
+.range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.range::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--color-navy);
+  border: 5px solid #fff;
+  box-shadow: 0 2px 10px rgb(10 27 56 / 0.35);
+}
+
+/* ───────── Intro logo reveal (first page of a visit only) ───────── */
+html:not(.intro-seen) { --intro: 1150ms; }
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  animation: intro-out 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.15s forwards;
+}
+.intro__inner { display: grid; justify-items: center; gap: 18px; }
+.intro__logo { width: min(64vw, 320px); height: auto; opacity: 0; animation: intro-logo 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+.intro__bar { height: 2px; width: 0; border-radius: 2px; background: var(--color-cyan); animation: intro-bar 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards; }
+.intro-seen .intro { display: none; }
+@keyframes intro-logo {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes intro-bar { to { width: min(40vw, 180px); } }
+@keyframes intro-out {
+  to { clip-path: inset(0 0 100% 0); visibility: hidden; }
+}
+
+/* ───────── Reduced motion ───────── */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; --intro: 0ms !important; }
+  .intro { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

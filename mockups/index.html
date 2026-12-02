@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COOLEX: redesign directions (mockup)</title>
+<style>
+@font-face { font-family: Archivo; src: url("../src/fonts/archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Archivo, system-ui, sans-serif; background: #ddd; color: #111; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; }
+.label { font: 600 13px/1 system-ui, sans-serif; letter-spacing: .04em; padding: 28px 40px 12px; color: #333; }
+.frame { max-width: 1280px; margin: 0 auto 56px; box-shadow: 0 1px 0 #bbb; }
+
+/* ───── Direction A: engineering practice (light, editorial) ───── */
+.a { background: #f6f5f1; color: #14181f; }
+.a nav { display: flex; align-items: center; gap: 36px; padding: 22px 48px; border-bottom: 1px solid #d8d6cf; font-size: 15px; }
+.a .logo { font-weight: 700; font-stretch: 115%; letter-spacing: .02em; font-size: 20px; color: #153969; }
+.a .logo span { color: #47c7f3; }
+.a nav .links { display: flex; gap: 28px; color: #4a4f57; }
+.a nav .tel { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+.a nav .btn { background: #153969; color: #fff; padding: 11px 18px; border-radius: 3px; font-weight: 600; }
+.a .hero { display: grid; grid-template-columns: 5fr 7fr; min-height: 600px; border-bottom: 1px solid #d8d6cf; }
+.a .hero .copy { padding: 72px 48px 48px; display: flex; flex-direction: column; }
+.a .eyebrow { font-size: 14px; color: #5c6169; display: flex; gap: 10px; align-items: center; }
+.a .eyebrow::before { content: ""; width: 24px; height: 2px; background: #47c7f3; }
+.a h1 { font-size: 64px; line-height: 1.0; font-weight: 640; font-stretch: 108%; letter-spacing: -.035em; margin-top: 28px; color: #0f1a2c; }
+.a .lede { font-size: 19px; line-height: 1.55; color: #454b54; margin-top: 26px; max-width: 30ch; }
+.a .ctas { display: flex; gap: 22px; align-items: center; margin-top: 36px; }
+.a .ctas .btn { background: #153969; color: #fff; padding: 15px 22px; border-radius: 3px; font-weight: 600; }
+.a .ctas .link { font-weight: 600; border-bottom: 1.5px solid #14181f; padding-bottom: 2px; }
+.a .facts { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #d8d6cf; padding-top: 20px; gap: 16px; }
+.a .facts b { display: block; font-size: 26px; font-weight: 620; font-stretch: 110%; color: #0f1a2c; }
+.a .facts span { font-size: 13px; color: #5c6169; }
+.a .hero figure { position: relative; }
+.a .hero figcaption { position: absolute; left: 0; bottom: 0; background: #f6f5f1; padding: 12px 18px; font-size: 13px; color: #4a4f57; }
+.a .work { padding: 72px 48px 80px; display: grid; grid-template-columns: 5fr 7fr; gap: 48px; }
+.a h2 { font-size: 36px; font-weight: 620; font-stretch: 108%; letter-spacing: -.025em; line-height: 1.08; }
+.a .work p { color: #4a4f57; margin-top: 16px; line-height: 1.6; max-width: 34ch; }
+.a table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.a th { text-align: left; font-size: 12px; font-weight: 600; color: #6b7078; padding: 0 0 12px; border-bottom: 1px solid #14181f; letter-spacing: .03em; }
+.a td { padding: 18px 0; border-bottom: 1px solid #d8d6cf; vertical-align: top; }
+.a td:first-child { font-weight: 600; width: 34%; }
+.a td:last-child { color: #6b7078; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ───── Direction B: confident contractor (navy, bold, photo-led) ───── */
+.b { background: #fff; color: #0b1a33; }
+.b .top { background: #0b1a33; color: #cfd8e6; font-size: 13px; display: flex; gap: 28px; padding: 9px 48px; }
+.b .top .r { margin-left: auto; }
+.b nav { display: flex; align-items: center; gap: 32px; padding: 20px 48px; border-bottom: 1px solid #e3e7ee; font-size: 15px; font-weight: 500; }
+.b .logo { font-weight: 800; font-stretch: 120%; font-size: 22px; color: #153969; letter-spacing: .01em; }
+.b nav .links { display: flex; gap: 26px; margin-left: 24px; color: #33435c; }
+.b nav .btn { margin-left: auto; background: #47c7f3; color: #0b1a33; padding: 12px 20px; font-weight: 700; }
+.b .hero { display: grid; grid-template-columns: 1fr 1fr; background: #153969; color: #fff; }
+.b .hero .copy { padding: 80px 56px 64px 48px; }
+.b .tag { display: inline-block; font-size: 13px; font-weight: 700; color: #0b1a33; background: #fff; padding: 6px 10px; }
+.b h1 { font-size: 72px; line-height: .95; font-weight: 800; font-stretch: 118%; letter-spacing: -.04em; margin-top: 26px; }
+.b .lede { font-size: 19px; line-height: 1.55; color: #c9d6ea; margin-top: 24px; max-width: 34ch; }
+.b .ctas { display: flex; gap: 12px; margin-top: 36px; }
+.b .ctas a { padding: 16px 22px; font-weight: 700; }
+.b .ctas .p { background: #47c7f3; color: #0b1a33; }
+.b .ctas .s { border: 1.5px solid #fff; }
+.b .hero figure { min-height: 580px; }
+.b .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid #e3e7ee; }
+.b .strip div { padding: 26px 28px; border-right: 1px solid #e3e7ee; }
+.b .strip b { display: block; font-size: 15px; font-weight: 700; }
+.b .strip span { font-size: 14px; color: #5a6b85; }
+.b .work { padding: 72px 48px; }
+.b .work header { display: flex; align-items: end; justify-content: space-between; }
+.b h2 { font-size: 44px; font-weight: 800; font-stretch: 115%; letter-spacing: -.03em; }
+.b .work header a { font-weight: 700; border-bottom: 2px solid #47c7f3; }
+.b .grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; margin-top: 36px; }
+.b .card .ph { height: 300px; }
+.b .card h3 { font-size: 18px; margin-top: 14px; }
+.b .card p { font-size: 14px; color: #5a6b85; margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<p class="label">DIRECTION A — "Engineering practice": light, calm, editorial. Feels like a consultancy, not a template.</p>
+<section class="frame a">
+  <nav>
+    <a class="logo" href="#">COOLEX<span>.</span></a>
+    <div class="links"><a>Services</a><a>Products</a><a>Projects</a><a>About</a><a>Contact</a></div>
+    <a class="tel">+91 86552 58355</a>
+    <a class="btn">Request a site survey</a>
+  </nav>
+  <div class="hero">
+    <div class="copy">
+      <p class="eyebrow">Authorised Daikin dealer · Mumbai, since 2009</p>
+      <h1>Air conditioning, designed and installed properly.</h1>
+      <p class="lede">VRV, ducted and cassette systems for offices, stores and homes. We survey the space, size the load, install it cleanly and look after it afterwards.</p>
+      <div class="ctas"><a class="btn">Request a site survey</a><a class="link">See our projects</a></div>
+      <div class="facts">
+        <div><b>2009</b><span>Daikin dealer since</span></div>
+        <div><b>2,500+</b><span>Units installed</span></div>
+        <div><b>PAN India</b><span>Project delivery</span></div>
+      </div>
+    </div>
+    <figure>
+      <img src="../public/images/projects/caratlane-showroom-wide.jpg" alt="">
+      <figcaption>CaratLane showroom — ceiling cassette installation</figcaption>
+    </figure>
+  </div>
+  <div class="work">
+    <div>
+      <h2>Selected projects</h2>
+      <p>Banks, jewellery stores and offices across Mumbai and beyond, from design through commissioning.</p>
+    </div>
+    <table>
+      <tr><th>CLIENT</th><th>SCOPE</th><th>YEAR</th></tr>
+      <tr><td>BNM Jewellers</td><td>Design-and-build, 17 TR ductable units</td><td>2026</td></tr>
+      <tr><td>Unity Small Finance Bank</td><td>Chilled water AHUs and cassettes, Turbhe</td><td>2024</td></tr>
+      <tr><td>CaratLane stores</td><td>Ceiling cassettes, fit-out to handover</td><td>—</td></tr>
+    </table>
+  </div>
+</section>
+
+<p class="label">DIRECTION B — "Confident contractor": bold navy, big type, photo-led. Feels established and direct.</p>
+<section class="frame b">
+  <div class="top"><span>Mon–Sat, 9 am – 7 pm</span><span>coolexsales09@gmail.com</span><span class="r">Call +91 86552 58355</span></div>
+  <nav>
+    <a class="logo" href="#">COOLEX</a>
+    <div class="links"><a>Services</a><a>Products</a><a>Projects</a><a>About</a><a>Contact</a></div>
+    <a class="btn">Get a quote</a>
+  </nav>
+  <div class="hero">
+    <div class="copy">
+      <span class="tag">AUTHORISED DAIKIN DEALER</span>
+      <h1>Cooling for Mumbai's shops, offices and homes.</h1>
+      <p class="lede">Supply, installation and maintenance of Daikin VRV, ductable and cassette systems — since 2009.</p>
+      <div class="ctas"><a class="p">Get a quote</a><a class="s">WhatsApp us</a></div>
+    </div>
+    <figure><img src="../public/images/projects/team-lifting-outdoor-unit.jpg" alt=""></figure>
+  </div>
+  <div class="strip">
+    <div><b>Installation</b><span>Split, cassette, ductable, VRV</span></div>
+    <div><b>AMC</b><span>Annual maintenance contracts</span></div>
+    <div><b>Repairs</b><span>Gas refilling and servicing</span></div>
+    <div><b>Projects</b><span>Ducting and chilled water</span></div>
+  </div>
+  <div class="work">
+    <header><h2>Recent work</h2><a>All projects</a></header>
+    <div class="grid">
+      <div class="card"><div class="ph"><img src="../public/images/projects/jewellery-store-cassettes.jpg" alt=""></div><h3>BNM Jewellers</h3><p>Design-and-build · 2026</p></div>
+      <div class="card"><div class="ph"><img src="../public/images/projects/office-spiral-ductwork.jpg" alt=""></div><h3>Office fit-out</h3><p>Spiral ductwork</p></div>
+      <div class="card"><div class="ph"><img src="../public/images/projects/caratlane-twin-cassettes.jpg" alt=""></div><h3>CaratLane</h3><p>Ceiling cassettes</p></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
